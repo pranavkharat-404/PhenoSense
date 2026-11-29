@@ -24,7 +24,6 @@ Run in the GEE Code Editor (https://code.earthengine.google.com), in this order.
    - Cloudy gaps filled by linear interpolation in time (QA report printed at field points)
    - Sentinel-1 GRD (IW, descending), monthly median in dB
    - Masked to cropland using the asset from step 1
-
    Samples the stack at the 307 GPS field points (`nagpur_kharif_ground_truth`) and gives
    `PhenoSense_Kharif2025_all.csv`, which is split in Python (grouped by location) into
    `data/train_final.csv` and `data/val_final.csv`.
@@ -44,11 +43,11 @@ Run in the GEE Code Editor (https://code.earthengine.google.com), in this order.
    Output: `CropClusters_2023_Nagpur` → Drive folder `GEE_exports`, plus per-cluster
    signatures for labelling against crop calendars.
    Done before field data was available; the final crop map uses supervised
-   classification (see `colab/`).
+   classification (see `notebooks/`).
 
 6. **Test tile, 10 m**: `06_export_PS10_test_tile_R3C5.js`
    Same 90-band stack for one 15 km tile → `PS10_R3_C5` in Drive folder `PhenoSense_tiles10`.
-   Used in `colab/2_10m_tile.ipynb` to compare 10 m and 30 m predictions on the same area;
+   Used in `notebooks/2_10m_tile.ipynb` to compare 10 m and 30 m predictions on the same area;
    run before the full 20-tile export (step 3).
 
 7. **Moisture-stress screening (exploratory)**: `07_moisture_stress_screening_zscore.js`
@@ -57,14 +56,9 @@ Run in the GEE Code Editor (https://code.earthengine.google.com), in this order.
    Outputs `PhenoSense_SatelliteStress_2025_100m` and `PhenoSense_StressValidation_2025`
    (12 km) → Drive folder `PhenoSense_M2`.
    First version of the stress map; the final Model 2 uses 10-day NDWI anomalies
-   (see `colab/5_Model2.ipynb`).
+   (see `notebooks/5_Model2.ipynb`).
 
-8. **Test tile, 30 m**: `08_export_PS30_test_tile_r3c5.js`
-   First test of the 90-band stack: one 15 km tile at 30 m → `PhenoSense30_r3_c5` in Drive
-   folder `PhenoSense_tiles30`. Classified with Presto in `colab/1_Model_Training_Presto.ipynb`
-   (`class_r3_c5.tif`), and compared with the 10 m test tile (step 6) in `colab/2_10m_tile.ipynb`.
-
-Model 2 (moisture stress) exports its own inputs from Python in `colab/5_Model2.ipynb`
+Model 2 (moisture stress) exports its own inputs from Python in `notebooks/5_Model2.ipynb`
 (`PS_M2_TS`, `PS_M2_S1`, `PS_M2_CLIM`), using the same cropland mask asset.
 
 ## Assets used (project `nagar-vani-490005`)
