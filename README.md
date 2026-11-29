@@ -20,9 +20,9 @@ Google Earth Engine and Google Colab.
 | Per-crop F1 | cotton 0.78, rice 0.78, tur 0.32, soybean 0.13 |
 
 ## Repository structure
-gee/     Google Earth Engine scripts (JavaScript, Code Editor), steps 00–08
-colab/   Python notebooks (Google Colab), notebooks 1–5
-data/    field-point tables and backups of GEE assets
+- `gee/`: Google Earth Engine scripts (JavaScript, Code Editor), steps 00–08
+- `colab/`: Python notebooks (Google Colab), notebooks 1–5
+- `data/`: field-point tables and backups of GEE assets
 
 See `gee/README.md` and `colab/README.md` for what each file does.
 
